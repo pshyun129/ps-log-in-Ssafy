@@ -72,6 +72,8 @@ SSAFY 알고리즘 수업/보충수업 + 개인 풀이 기록 저장소입니다
             GitlabTest.java
 
 
+``` 
+
 ## 진행 체크리스트 (Day별)
 
 <details>
