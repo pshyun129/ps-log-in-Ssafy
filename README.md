@@ -15,7 +15,7 @@ SSAFY 알고리즘 수업/보충수업 + 개인 풀이 기록 저장소입니다
 ## 환경
 - Language: Java
 - Input: BufferedReader / StringTokenizer
-- (선택) JDK: 8
+- JDK: 8
 
 ---
 
@@ -66,7 +66,40 @@ SSAFY 알고리즘 수업/보충수업 + 개인 풀이 기록 저장소입니다
     |       p9372.java
     |
     +---260205
+    |       p1169.java
+    |       p1175.java
+    |       p2115.java
+    |       p3040.java
+    |       p30993.java
     |       p4130.java
+    |       p5215.java
+    |
+    +---260206
+    |       p1094.java
+    |       p11723.java
+    |       p1182.java
+    |       p2961.java
+    |       p5215.java
+    |
+    +---260209
+    |       p10972.java
+    |       p10973.java
+    |       p1767.java
+    |
+    +---260210
+    |       p14888.java
+    |       p16987.java
+    |       p1767_ver2.java
+    |       p1952.java
+    |       p2806.java
+    |       p5648.java
+    |       Solution_processor.java
+    |
+    +---260211
+    |       p1183.java
+    |       p1486.java
+    |       p2805.java
+    |       p5648.java
     |
     \---test
             GitlabTest.java
@@ -213,6 +246,25 @@ SSAFY 알고리즘 수업/보충수업 + 개인 풀이 기록 저장소입니다
 | 실습 | BOJ | 2839 | 설탕배달 | ☐ |
 | 실습 | JOI | 1828 | 냉장고 | ☐ |
 | 과제 | SWEA | 1486 | 장훈이의 높은 선반 | ☑ |
+
+</details>
+
+<details open>
+<summary><b>260212</b></summary>
+
+| 구분 | 플랫폼 | 번호 | 제목 | Done |
+|---|---|---:|---|:--:|
+| 실습 | BOJ | 2630 | 색종이 만들기 (교재 문제) | ☐ |
+| 실습 | BOJ | 1992 | 쿼드 트리 | ☐ |
+| 실습 | BOJ | 1920 | 수 찾기 (이진탐색) | ☐ |
+| 실습 | BOJ | 10816 | 숫자카드 2 (Lower/UpperBound) | ☐ |
+| 실습 | SWEA | 6782 | 현주가 좋아하는 제곱근 놀이 | ☐ |
+| 실습 | BOJ | 2563 | 색종이 | ☐ |
+| 실습 | BOJ | 2567 | 색종이 - 2 | ☐ |
+| 실습 | BOJ | 1654 | 랜선자르기 (UpperBound, Parametric Search) | ☐ |
+| 실습 | BOJ | 2805 | 나무 자르기 (UpperBound, Parametric Search) | ☐ |
+| 실습 | JO | 2543 | 타일 채우기 | ☐ |
+| 과제 | SWEA | 1861 | 정사각형 방 | ☐ |
 
 </details>
 
