@@ -42,18 +42,32 @@ public class p7465 {
 	
 	
 	// 갯수 세기
-	static int findAnswer() {
-		boolean[] check = new boolean[N+1];
+//	static int findAnswer() {
+//		boolean[] check = new boolean[N+1];
+//		
+//		int cnt = 0;
+//		for(int i = 1; i <= N; i++) {
+//			if(!check[parents[i]]) {
+//				check[parents[i]] = true;
+//				cnt++;
+//			}
+//
+//		}
+//		return cnt;
+//	}
+	
+	static int findAnswerVer2() {
 		
 		int cnt = 0;
 		for(int i = 1; i <= N; i++) {
-			if(!check[parents[i]]) {
-				check[parents[i]] = true;
+			if(i == parents[i]) {
 				cnt++;
 			}
-
 		}
+		
+		
 		return cnt;
+		
 	}
 	
 	
@@ -85,12 +99,12 @@ public class p7465 {
 			
 			
 			// 유니온 처리 이후 이어지는 관계 반영
-			for(int i = 1; i <= N; i++) {
-				parents[i] = find(i);
-			}
+//			for(int i = 1; i <= N; i++) {
+//				parents[i] = find(i);
+//			}
 			
 			// 배열의 다른 숫자 갯수 세기
-			int answer = findAnswer();
+			int answer = findAnswerVer2();
 			sb.append("#").append(test_case).append(" ").append(answer).append("\n");
 			
 			
