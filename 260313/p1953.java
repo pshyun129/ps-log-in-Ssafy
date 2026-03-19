@@ -1,119 +1,130 @@
-package swea.mockTest.p1953;
+package hw.p260313;
 
 import java.io.BufferedReader;
 import java.io.IOException;
 import java.io.InputStreamReader;
+import java.util.ArrayDeque;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Queue;
 import java.util.StringTokenizer;
 
-/*
- * 
- * 가로와 세로를 검사할껀데
- * 숫자가 커지면 x만큼의 뒷칸을 검사
- * x만큼의 뒷칸이 배열 범위를 벗어나는 경우 주의
- * 
- * 숫자가 작아지면 x만큼의 앞칸을 검사
- * 역시 앞칸이 배열 범위를 벗어나는 경우 주의
- * 
- * 
- * 
- */
-
-
-
 public class p1953 {
-	static int N, X;
+	static int N, M, R, C, L;
 	static int[][] arr;
-	static int[] dx = {-1, 1};
-	static boolean[] visited;
+	static int[][] visited;
+	static int[] dx = {-1, 1, 0, 0};	// 상 하 좌 우
+	static int[] dy = {0, 0, -1, 1};
+	static List<Integer>[] list;
 	
-	
-	static boolean check(int a, boolean r) { 	// r이 ture면 가로검사, r이 false면 세로 검사
+	static void makeRule() {
+		list = new ArrayList[8];
 		
-		
-		if(r) {
-			for(int i = 0; i < N - 1; i++) {
-				int now = arr[a][i];
-				int next = arr[a][i+1];
-				
-				// before과 now가 다르면 
-				if(next != now) {
-					if(Math.abs(next - now) > 1) return false;
-					if(next > now) {	// next가 더 큰 경우 => 올라가는 경우
-						for(int k = 0; k < X; k++) {
-							int nx = i + dx[0]*k;
-							if(nx < 0) return false;
-							if(arr[a][nx] != now)return false;
-							if(visited[nx]) return false;
-							visited[nx] = true;
-						}
-					}else {	// next가 더 작은 경우 => 내려가는 경우
-						
-						for(int k = 1; k <= X; k++) {
-							int nx = i + dx[1]*k;
-							if(nx >= N) return false;
-							if(arr[a][nx] != next)return false;
-							if(visited[nx]) return false;
-							visited[nx] = true;
-						}	
-					}
-				}
-				
-			}
-		}else {
-			for(int i = 0; i < N - 1; i++) {
-				int now = arr[i][a];
-				int next = arr[i+1][a];
-				
-				// before과 now가 다르면 
-				if(next != now) {
-					if(Math.abs(next - now) > 1) return false;
-					if(next > now) {	// next가 더 큰 경우 => 올라가는 경우
-						for(int k = 0; k < X; k++) {
-							int nx = i + dx[0]*k;
-							if(nx < 0) return false;
-							if(arr[nx][a] != now)return false;
-							if(visited[nx]) return false;
-							visited[nx] = true;
-						}
-					}else {	// next가 더 작은 경우 => 내려가는 경우
-						
-						for(int k = 1; k <= X; k++) {
-							int nx = i + dx[1]*k;
-							if(nx >= N) return false;
-							if(arr[nx][a] != next)return false;
-							if(visited[nx]) return false;
-							visited[nx] = true;
-						}	
-					}
-				}
-				
-			}
+		for(int i = 1; i < 8; i++) {
+			list[i] = new ArrayList<>();
 		}
 		
-
+		// 상하좌우
+		list[1].add(0);
+		list[1].add(1);
+		list[1].add(2);
+		list[1].add(3);
+		
+		// 상 하
+		list[2].add(0);
+		list[2].add(1);
+		
+		// 좌 우
+		list[3].add(2);
+		list[3].add(3);
+		
+		// 상 우
+		list[4].add(0);
+		list[4].add(3);
+		
+		// 하 우
+		list[5].add(1);
+		list[5].add(3);
+		
+		// 하 좌
+		list[6].add(1);
+		list[6].add(2);
+		
+		// 상 좌
+		list[7].add(0);
+		list[7].add(2);
+		
+	}
+	
+	static boolean check(int d, int nx, int ny) {
+		int checker = 0;
+		
+		if(d == 1 || d == 3) {
+			checker = d-1;
+		}else checker = d+1;
+		
+		for(int i : list[arr[nx][ny]]) {
+			if(i == checker)return true;
+		}
 		
 		
 		
-		
-		return true;
+		return false;
 	}
 	
 	
-	static int count() {
-		int answer = 0;
+	
+	static int bfs() {
 		
+		Queue<int[]> q = new ArrayDeque<>();
 		
+		q.offer(new int[] {R,C});
+		visited[R][C] = -1;
+		int count = 1;
+		
+		while(L > 1 && !q.isEmpty()) {
+			L--;
+			
+			int size = q.size();
+			
+			for(int i = 0; i < size; i++) {
+				int[] point = q.poll();
+				
+				// 현재 위치의 이동 가능 방향 확인
+				for(int d : list[arr[point[0]][point[1]]]) {
+					int nx = point[0] + dx[d];
+					int ny = point[1] + dy[d];
+					
+					// 범위를 넘어가거나 방문했던 곳 또는 파이프가 없는곳이라면
+					if(nx < 0 || nx >= N || ny < 0 || ny >= M || visited[nx][ny] != 1) continue;
+					
+					// 이동 가능한 위치의 파이프가 현재 위치쪽으로 뻗어 있지 않다면
+					if(!check(d, nx, ny)) continue;
+					
+					visited[nx][ny] = -1;
+					count++;
+					q.offer(new int[] {nx, ny});
+					
+					
+					
+				}
+
+				
+				
+				
+			}	
+		}
 		
 		for(int i = 0; i < N; i++) {
-			visited = new boolean[N];
-			if(check(i, true))answer++;
-			visited = new boolean[N];
-			if(check(i, false))answer++;
-			
+			for(int j = 0; j < M; j++) {
+				System.out.print(visited[i][j] + " ");
+			}
+			System.out.println();
 		}
 		
-		return answer;
+		return count;
 	}
+	
 	
 	
 	public static void main(String[] args) throws IOException{
@@ -124,28 +135,38 @@ public class p1953 {
 		
 		int T = Integer.parseInt(br.readLine());
 		
+		makeRule();
+		
 		for(int test_case = 1; test_case <= T; test_case++) {
+			
 			st = new StringTokenizer(br.readLine());
+			N = Integer.parseInt(st.nextToken());
+			M = Integer.parseInt(st.nextToken());
+			R = Integer.parseInt(st.nextToken());
+			C = Integer.parseInt(st.nextToken());
+			L = Integer.parseInt(st.nextToken());
 			
-			N = Integer.parseInt(st.nextToken());	// 배열의 크기
 			
-			X = Integer.parseInt(st.nextToken());	// 경사로의 길이
 			
-			arr = new int[N][N];
+			arr = new int[N][M];
+			visited = new int[N][M];
+			
 			
 			for(int i = 0; i < N; i++) {
 				st = new StringTokenizer(br.readLine());
-				for(int j = 0; j < N; j++) {
+				for(int j = 0; j < M; j++) {
 					arr[i][j] = Integer.parseInt(st.nextToken());
+					if(arr[i][j] != 0) {
+						visited[i][j] = 1;	// 1은 파이프가 있는곳, -1은 방문 체크
+					}
 				}
-				
 			}
 			
-			sb.append("#").append(test_case).append(" ").append(count()).append("\n");
-//			System.out.println(count());
+			
+			
+			sb.append("#").append(test_case).append(" ").append(bfs()).append("\n");
 			
 		}
 		System.out.println(sb);
-		
 	}
 }
